@@ -1,0 +1,7 @@
+# Ignore Node Modules in both folders
+backend/node_modules/
+frontend/node_modules/
+
+# Ignore Environment Variables in both folders
+backend/.env
+frontend/.env

@@ -13,6 +13,9 @@ const app = express();
 app.use(cors());
 app.use(express.json()); // Allows our server to read JSON data sent in requests
 
+app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/firs', require('./routes/firRoutes')); // <--- ADD THIS LINE
+
 // 4. Test Route
 app.get('/', (req, res) => {
     res.status(200).json({ message: "FIR Backend is Online and Secure!" });

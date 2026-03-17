@@ -35,4 +35,18 @@ const protect = async (req, res, next) => {
     }
 };
 
-module.exports = { protect };
+// Grant access to specific roles
+const authorizeRoles = (...roles) => {
+    return (req, res, next) => {
+        // If the user's role is NOT in the list of allowed roles, kick them out
+        if (!roles.includes(req.user.role)) {
+            return res.status(403).json({ 
+                message: `User role '${req.user.role}' is not authorized to access this route` 
+            });
+        }
+        // If they have the right role, let them pass!
+        next();
+    };
+};
+
+module.exports = { protect, authorizeRoles };

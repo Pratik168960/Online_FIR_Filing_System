@@ -1,0 +1,111 @@
+/* frontend/src/index.css */
+
+/* 1. Set up our Official Color Palette */
+:root {
+  --primary-blue: #003366; /* Deep Police Blue */
+  --secondary-blue: #00509E;
+  --background-light: #F4F7F6;
+  --text-dark: #2C3E50;
+  --danger-red: #D32F2F;
+  --success-green: #2E7D32;
+  --warning-orange: #F57C00;
+  --border-color: #E0E0E0;
+}
+
+/* 2. Global Reset (Removes weird default browser margins) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 3. The Body (The canvas) */
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--background-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* 4. Typography */
+h1, h2, h3 {
+  color: var(--primary-blue);
+  margin-bottom: 20px;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--border-color);
+  margin: 20px 0;
+}
+
+/* 5. Forms and Inputs */
+input, select, textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 16px;
+  background-color: #fff;
+  transition: border-color 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--secondary-blue);
+  box-shadow: 0 0 0 3px rgba(0, 80, 158, 0.1); /* Soft blue glow when typing */
+}
+
+/* 6. Buttons */
+button {
+  width: 100%;
+  padding: 12px 20px;
+  background-color: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background-color: var(--secondary-blue);
+}
+
+button:active {
+  transform: scale(0.98); /* Tiny click effect */
+}
+
+/* Special Button Overrides (Overrides the blue) */
+button[style*="red"] {
+  background-color: var(--danger-red) !important;
+}
+button[style*="red"]:hover {
+  background-color: #b71c1c !important;
+}
+
+button[style*="green"] {
+  background-color: var(--success-green) !important;
+}
+button[style*="green"]:hover {
+  background-color: #1b5e20 !important;
+}
+
+/* 7. Cards (For our FIR list and forms) */
+ul {
+  list-style: none;
+}
+
+li {
+  background: white;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+}
+
+li:hover {
+  transform: translateY(-2px); /* Slight lift effect when hovering over a complaint */
+}

@@ -41,7 +41,50 @@ const getMyFIRs = async (req, res) => {
     }
 };
 
+// @desc    Get ALL FIRs in the system
+// @route   GET /api/firs/all
+// @access  Private (Police/Admin only)
+const getAllFIRs = async (req, res) => {
+    try {
+        // Find every FIR, and also fetch the name and email of the user who filed it!
+        const firs = await FIR.find({}).populate('user', 'name email');
+        res.status(200).json(firs);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Server error while fetching all FIRs' });
+    }
+};
+
+// @desc    Update FIR status (e.g., from 'pending' to 'investigating')
+// @route   PUT /api/firs/:id
+// @access  Private (Police/Admin only)
+const updateFIRStatus = async (req, res) => {
+    try {
+        const firId = req.params.id;
+        const { status } = req.body;
+
+        // Find the FIR by the ID passed in the URL and update its status
+        const updatedFIR = await FIR.findByIdAndUpdate(
+            firId, 
+            { status: status }, 
+            { new: true } // This tells Mongoose to return the newly updated document
+        );
+
+        if (!updatedFIR) {
+            return res.status(404).json({ message: 'FIR not found' });
+        }
+
+        res.status(200).json(updatedFIR);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Server error while updating FIR' });
+    }
+};
+
+
 module.exports = {
     createFIR,
-    getMyFIRs
+    getMyFIRs,
+    getAllFIRs,
+    updateFIRStatus
 };

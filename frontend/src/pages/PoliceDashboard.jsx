@@ -4,6 +4,9 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
+// 1. WE IMPORT THE MAP HERE
+import CrimeMap from '../components/CrimeMap'; 
+
 function PoliceDashboard() {
   const navigate = useNavigate();
   const [firs, setFirs] = useState([]);
@@ -64,7 +67,7 @@ function PoliceDashboard() {
         👮‍♂️ Police Headquarters: Command Center
       </h2>
 
-      {/* THE NEW ANALYTICS CHART */}
+      {/* THE ANALYTICS CHART */}
       {firs.length > 0 && (
         <div style={{ height: '300px', width: '100%', marginBottom: '40px', backgroundColor: '#f9f9f9', borderRadius: '10px', padding: '20px', boxShadow: '0 4px 8px rgba(0,0,0,0.1)' }}>
           <h3 style={{ textAlign: 'center', margin: '0 0 10px 0', color: '#555' }}>System Overview</h3>
@@ -79,6 +82,14 @@ function PoliceDashboard() {
               <Legend />
             </PieChart>
           </ResponsiveContainer>
+        </div>
+      )}
+
+      {/* 2. THE INTERACTIVE MAP IS PLACED RIGHT HERE */}
+      {firs && firs.length > 0 && (
+        <div style={{ marginBottom: '40px' }}>
+          <h3 style={{ textAlign: 'center', margin: '0 0 10px 0', color: '#555' }}>Live Crime Map</h3>
+          <CrimeMap firs={firs} />
         </div>
       )}
 

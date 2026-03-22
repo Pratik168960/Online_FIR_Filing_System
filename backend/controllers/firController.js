@@ -1,5 +1,6 @@
 // backend/controllers/firController.js
 const FIR = require('../models/FIR');
+const nodemailer = require('nodemailer');
 
 // @desc    Create a new FIR
 // @route   POST /api/firs

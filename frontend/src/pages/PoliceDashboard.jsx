@@ -2,11 +2,12 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 function PoliceDashboard() {
   const navigate = useNavigate();
   const [firs, setFirs] = useState([]);
-  const [filterStatus, setFilterStatus] = useState('all'); // <-- NEW FILTER STATE
+  const [filterStatus, setFilterStatus] = useState('all');
   const user = JSON.parse(localStorage.getItem('user'));
 
   const fetchAllFIRs = async () => {
@@ -34,14 +35,24 @@ function PoliceDashboard() {
       const config = { headers: { Authorization: `Bearer ${user.token}` } };
       await axios.put(`http://localhost:5000/api/firs/${firId}`, { status: newStatus }, config);
       fetchAllFIRs(); 
-      alert(`Status updated to ${newStatus.toUpperCase()}`);
     } catch (error) {
       console.error(error);
       alert("Failed to update status");
     }
   };
 
-  // <-- THIS IS WHERE THE MAGIC HAPPENS: Filter the FIRs before displaying them -->
+  // --- CHART DATA CALCULATION ---
+  const pendingCount = firs.filter(f => f.status === 'pending').length;
+  const investigatingCount = firs.filter(f => f.status === 'investigating').length;
+  const closedCount = firs.filter(f => f.status === 'closed').length;
+
+  const chartData = [
+    { name: 'Pending', value: pendingCount, color: 'orange' },
+    { name: 'Investigating', value: investigatingCount, color: 'blue' },
+    { name: 'Closed', value: closedCount, color: 'green' }
+  ];
+
+  // Filter for the list below the chart
   const filteredFirs = filterStatus === 'all' 
     ? firs 
     : firs.filter(fir => fir.status === filterStatus);
@@ -49,12 +60,31 @@ function PoliceDashboard() {
   return (
     <div style={{ padding: '20px', maxWidth: '800px', margin: 'auto', textAlign: 'left' }}>
       
+      <h2 style={{ textAlign: 'center', color: 'var(--primary-blue)', marginBottom: '30px' }}>
+        👮‍♂️ Police Headquarters: Command Center
+      </h2>
+
+      {/* THE NEW ANALYTICS CHART */}
+      {firs.length > 0 && (
+        <div style={{ height: '300px', width: '100%', marginBottom: '40px', backgroundColor: '#f9f9f9', borderRadius: '10px', padding: '20px', boxShadow: '0 4px 8px rgba(0,0,0,0.1)' }}>
+          <h3 style={{ textAlign: 'center', margin: '0 0 10px 0', color: '#555' }}>System Overview</h3>
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie data={chartData} cx="50%" cy="50%" outerRadius={80} dataKey="value" label>
+                {chartData.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={entry.color} />
+                ))}
+              </Pie>
+              <Tooltip />
+              <Legend />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+      )}
+
+      {/* FILTER DROPDOWN */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-        <h2 style={{ color: 'var(--primary-blue)', margin: 0 }}>
-          👮‍♂️ Active Cases
-        </h2>
-        
-        {/* THE FILTER DROPDOWN */}
+        <h3 style={{ color: 'var(--primary-blue)', margin: 0 }}>Case List</h3>
         <select 
           value={filterStatus} 
           onChange={(e) => setFilterStatus(e.target.value)}
@@ -79,10 +109,10 @@ function PoliceDashboard() {
               <p><strong>Current Status:</strong> <span style={{ color: fir.status === 'pending' ? 'orange' : fir.status === 'investigating' ? 'blue' : 'green', fontWeight: 'bold' }}>{fir.status.toUpperCase()}</span></p>
               
               <div style={{ marginTop: '15px', display: 'flex', gap: '10px' }}>
-                <button onClick={() => updateStatus(fir._id, 'investigating')} style={{ padding: '8px', background: 'blue', color: 'white', border: 'none', cursor: 'pointer' }}>
+                <button onClick={() => updateStatus(fir._id, 'investigating')} style={{ padding: '8px', background: 'blue', color: 'white', border: 'none', cursor: 'pointer', borderRadius: '4px' }}>
                   Mark as Investigating
                 </button>
-                <button onClick={() => updateStatus(fir._id, 'closed')} style={{ padding: '8px', background: 'green', color: 'white', border: 'none', cursor: 'pointer' }}>
+                <button onClick={() => updateStatus(fir._id, 'closed')} style={{ padding: '8px', background: 'green', color: 'white', border: 'none', cursor: 'pointer', borderRadius: '4px' }}>
                   Close Case
                 </button>
               </div>

@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import API_URL from '../api';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 // 1. WE IMPORT THE MAP HERE
@@ -16,7 +17,7 @@ function PoliceDashboard() {
   const fetchAllFIRs = async () => {
     try {
       const config = { headers: { Authorization: `Bearer ${user.token}` } };
-      const response = await axios.get('http://localhost:5000/api/firs/all', config);
+      const response = await axios.get(`${API_URL}/api/firs/all`, config);
       setFirs(response.data); 
     } catch (error) {
       console.error("Failed to fetch FIRs", error);
@@ -36,7 +37,7 @@ function PoliceDashboard() {
   const updateStatus = async (firId, newStatus) => {
     try {
       const config = { headers: { Authorization: `Bearer ${user.token}` } };
-      await axios.put(`http://localhost:5000/api/firs/${firId}`, { status: newStatus }, config);
+      await axios.put(`${API_URL}/api/firs/${firId}`, { status: newStatus }, config);
       fetchAllFIRs(); 
     } catch (error) {
       console.error(error);

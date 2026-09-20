@@ -1,6 +1,7 @@
 // frontend/src/pages/Register.jsx
 import { useState } from 'react';
 import axios from 'axios';
+import API_URL from '../api';
 
 function Register() {
   // 1. Create a "state" to hold the data the user types into the form
@@ -28,7 +29,7 @@ function Register() {
     
     try {
       // Here is where React talks to your Node.js backend!
-      const response = await axios.post('http://localhost:5000/api/auth/register', formData);
+      const response = await axios.post(`${API_URL}/api/auth/register`, formData);
       
       // If successful, show an alert with the message from our backend
       alert(response.data.message); 

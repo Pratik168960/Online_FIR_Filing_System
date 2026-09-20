@@ -10,7 +10,11 @@ connectDB();
 const app = express();
 
 // 3. Middleware
-app.use(cors());
+app.use(
+    cors({
+        origin: process.env.FRONTEND_URL || true,
+    })
+);
 app.use(express.json()); // Allows our server to read JSON data sent in requests
 
 app.use('/api/auth', require('./routes/authRoutes'));

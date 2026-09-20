@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import API_URL from '../api';
 import html2pdf from 'html2pdf.js';
 
 function Dashboard() {
@@ -13,7 +14,7 @@ function Dashboard() {
   const fetchMyFIRs = async () => {
     try {
       const config = { headers: { Authorization: `Bearer ${user.token}` } };
-      const response = await axios.get('http://localhost:5000/api/firs', config);
+      const response = await axios.get(`${API_URL}/api/firs`, config);
       setFirs(response.data); 
     } catch (error) {
       console.error("Failed to fetch FIRs", error);
@@ -33,7 +34,7 @@ function Dashboard() {
     e.preventDefault();
     try {
       const config = { headers: { Authorization: `Bearer ${user.token}` } };
-      await axios.post('http://localhost:5000/api/firs', formData, config);
+      await axios.post(`${API_URL}/api/firs`, formData, config);
       setFormData({ title: '', description: '' }); 
       fetchMyFIRs(); 
       alert("FIR Filed Successfully!");
